@@ -1,0 +1,58 @@
+<header class="app-header">
+  <div class="logo">SGP-MEDICAL</div>
+  <nav>
+    <a routerLink="/patients" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Patients</a>
+    <a routerLink="/consultations" routerLinkActive="active">Consultations</a>
+    <a routerLink="/ordonnances" routerLinkActive="active">Ordonnances</a>
+  </nav>
+  <div class="user-info">Dr. Sabri B.</div>
+</header>
+
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>
+
+<style>
+.app-header {
+  height: 60px;
+  background-color: #2c3e50;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-right: 48px;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav {
+  flex: 1;
+  display: flex;
+  gap: 24px;
+  
+  a {
+    color: #bdc3c7;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    &:hover, &.active { color: white; }
+  }
+}
+
+.user-info {
+  font-size: 0.9rem;
+  color: #bdc3c7;
+}
+
+.app-main {
+  min-height: calc(100vh - 60px);
+  background-color: #f5f7fa;
+}
+</style>

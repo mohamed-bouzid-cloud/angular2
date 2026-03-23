@@ -1,0 +1,67 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'Modifier' : 'Nouveau' }} Patient</h2>
+
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nom">Nom</label>
+        <input id="nom" formControlName="nom" type="text" placeholder="Nom">
+      </div>
+      <div class="form-group">
+        <label for="prenom">Prénom</label>
+        <input id="prenom" formControlName="prenom" type="text" placeholder="Prénom">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="dateNaissance">Date de Naissance</label>
+        <input id="dateNaissance" formControlName="dateNaissance" type="date">
+      </div>
+      <div class="form-group">
+        <label for="genre">Genre</label>
+        <select id="genre" formControlName="genre">
+          <option value="M">Masculin</option>
+          <option value="F">Féminin</option>
+          <option value="O">Autre</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="ins">INS (15 chiffres)</label>
+      <input id="ins" formControlName="ins" type="text" maxlength="15" placeholder="Identifiant National de Santé">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="tel">Téléphone</label>
+        <input id="tel" formControlName="tel" type="tel">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" formControlName="email" type="email">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="statut">Statut</label>
+        <select id="statut" formControlName="statut">
+          <option *ngFor="let s of statuts" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="niveauUrgence">Niveau d'Urgence</label>
+        <select id="niveauUrgence" formControlName="niveauUrgence">
+          <option *ngFor="let u of urgences" [value]="u">{{ u }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="cancel()">ANNULER</button>
+      <button type="submit" class="btn-primary" [disabled]="patientForm.invalid">ENREGISTRER</button>
+    </div>
+  </form>
+</div>

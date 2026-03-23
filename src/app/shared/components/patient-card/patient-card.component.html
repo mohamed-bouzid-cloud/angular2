@@ -1,0 +1,34 @@
+<div class="patient-card" (click)="onCardClick()" [ngClass]="{'urgent-style': patient.niveauUrgence === 'CRITIQUE'}">
+  <div class="patient-header">
+    <h3>{{ patient.nom | uppercase }} {{ patient.prenom }}</h3>
+    <span class="patient-age">{{ age }} ans</span>
+  </div>
+
+  <div class="patient-body">
+    <p>
+      <strong>INS :</strong> 
+      <span [appSensitiveData]="!showSensitiveData">{{ patient.ins | insFormat }}</span>
+    </p>
+    <p>
+      <strong>Statut :</strong> {{ patient.statut }}
+    </p>
+
+    <div [ngSwitch]="patient.niveauUrgence" class="urgency-badge">
+      <span *ngSwitchCase="'LEGER'" class="badge badge-vert">CCMU 1 - Stable</span>
+      <span *ngSwitchCase="'MODERE'" class="badge badge-jaune">CCMU 2 - Peu grave</span>
+      <span *ngSwitchCase="'GRAVE'" class="badge badge-orange">CCMU 3 - Grave</span>
+      <span *ngSwitchCase="'CRITIQUE'" class="badge badge-rouge">CCMU 4/5 - URGENT</span>
+      <span *ngSwitchDefault class="badge badge-gris">Non évalué</span>
+    </div>
+
+    <div *ngIf="patient.allergies && patient.allergies.length > 0" class="allergy-info">
+      <span class="icon-allergy" [title]="'Allergies : ' + patient.allergies.length">⚠️ Allergies détectées</span>
+    </div>
+  </div>
+
+  <div class="patient-footer">
+    <button class="btn-urgence" (click)="onUrgenceClick($event)">
+      SIGNALER URGENCE
+    </button>
+  </div>
+</div>

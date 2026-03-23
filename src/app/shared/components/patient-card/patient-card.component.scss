@@ -1,0 +1,56 @@
+.patient-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 10px;
+  background-color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: box-shadow 0.3s ease;
+
+  &:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+  &.urgent-style {
+    border-color: #e74c3c;
+    background-color: #fff5f5;
+  }
+
+  .patient-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 12px;
+    h3 { margin: 0; color: #2c3e50; }
+  }
+
+  .badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+
+    &-vert { background-color: #27ae60; }
+    &-jaune { background-color: #f1c40f; color: #333; }
+    &-orange { background-color: #e67e22; }
+    &-rouge { background-color: #e74c3c; animation: pulse 2s infinite; }
+    &-gris { background-color: #95a5a6; }
+  }
+
+  .btn-urgence {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 12px;
+    &:hover { background-color: #c0392b; }
+  }
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}

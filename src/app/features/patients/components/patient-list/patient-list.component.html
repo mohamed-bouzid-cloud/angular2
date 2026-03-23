@@ -1,0 +1,15 @@
+<div class="container">
+  <div class="header">
+    <h1>Liste des Patients</h1>
+    <button class="btn-primary" routerLink="new">AJOUTER PATIENT</button>
+  </div>
+
+  <div class="patient-grid">
+    <app-patient-card 
+      *ngFor="let p of patients$ | async" 
+      [patient]="p"
+      (patientSelected)="onPatientSelected($event)"
+      (urgenceSignalee)="onUrgence($event)">
+    </app-patient-card>
+  </div>
+</div>
